@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A simple personal backlog and priority tracker.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>My Backlog</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080f1c;--surface:#111c2d;--surface2:#17263b;--surface3:#1d3049;--line:#293d57;--text:#f2f6fc;--muted:#91a4bd;--blue:#83b2ff;--blue2:#3e82e8;--green:#55d6a2;--red:#ff8793;--shadow:0 18px 55px #0003}
+    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#24436a 0,transparent 48%),linear-gradient(180deg,#0b1422 0%,#080f1c 62%);color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    button,input{font:inherit}button{cursor:pointer;transition:transform .15s,border-color .15s,background .15s}button:active{transform:scale(.97)}.wrap{max-width:780px;margin:auto;padding:calc(25px + env(safe-area-inset-top)) 19px calc(34px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:27px}.brand{display:flex;align-items:center;gap:13px}.logo{width:49px;height:49px;border-radius:17px;background:linear-gradient(145deg,#4389f0,#2455a0);display:grid;place-items:center;font-size:25px;box-shadow:0 9px 25px #2868c34a;border:1px solid #8bb9ff55}h1{font-size:24px;margin:0;letter-spacing:-.8px;font-weight:760}.sub{font-size:12px;color:var(--muted);margin-top:2px}.top-actions{display:flex;gap:7px}.iconbtn,.secondary,.filter button{border:1px solid var(--line);background:#142238;color:#dce8f7;border-radius:12px;padding:9px 12px}.iconbtn{width:40px;height:40px;padding:0;font-size:17px}.iconbtn:hover,.secondary:hover,.mini:hover{border-color:#6385ad;background:#203550}
+    .welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 2px 16px}.eyebrow{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#8fb8f2;font-weight:800}.welcome h2{font-size:25px;letter-spacing:-.8px;line-height:1.2;margin:4px 0 0}.date-note{font-size:11px;color:var(--muted);text-align:right}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:17px}.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#17283f,#111d2e);border:1px solid #2a405c;border-radius:17px;padding:14px 15px;box-shadow:0 8px 24px #00000016}.stat:after{content:"";position:absolute;width:54px;height:54px;border-radius:50%;background:#ffffff08;right:-15px;top:-15px}.stat strong{display:block;font-size:27px;line-height:1.2;letter-spacing:-.7px}.stat span{font-size:11px;color:var(--muted);font-weight:600}.stat:nth-child(2) strong{color:#f6c66b}.stat:nth-child(3) strong{color:var(--green)}
+    .panel{background:linear-gradient(145deg,#142238,#101b2b);border:1px solid #2a3e58;border-radius:19px;padding:17px;margin-bottom:16px;box-shadow:var(--shadow)}.section-title{font-size:13px;font-weight:750;letter-spacing:.1px;margin:0 0 11px}.addrow{display:flex;gap:9px}.addrow input,.search{min-width:0;width:100%;background:#0b1625;border:1px solid #304762;border-radius:12px;color:var(--text);padding:13px 14px;outline:none;transition:border .15s,box-shadow .15s}.addrow input:focus,.search:focus{border-color:#6ca5f4;box-shadow:0 0 0 3px #4389f022}.addrow input::placeholder,.search::placeholder{color:#70849e}.primary{border:0;background:linear-gradient(135deg,#438cf1,#2c6dcc);color:white;font-weight:750;border-radius:12px;padding:0 18px;white-space:nowrap;box-shadow:0 5px 15px #276acb3b}.primary:hover{filter:brightness(1.08)}
+    .tools{display:flex;gap:10px;align-items:center;margin:18px 0 13px}.filter{display:flex;gap:5px;flex-wrap:wrap;padding:4px;background:#101c2c;border:1px solid #253951;border-radius:13px}.filter button{padding:7px 12px;font-size:12px;color:#9aacc2;border:0;background:transparent;border-radius:9px}.filter button.active{background:#2a568c;color:white;box-shadow:0 2px 8px #0003}.search{padding:10px 12px;flex:1;min-width:120px;font-size:13px}
+    .list-head{display:flex;align-items:center;justify-content:space-between;margin:3px 3px 11px;gap:10px}.list-head strong{font-size:14px}.hint{font-size:10px;color:#8094ad;text-align:right}
+    .task{display:flex;gap:10px;align-items:flex-start;padding:14px 12px;background:linear-gradient(110deg,#17273c,#142237);border:1px solid #2a405b;border-radius:15px;margin-bottom:9px;transition:opacity .15s,border-color .15s,transform .15s;box-shadow:0 5px 16px #00000012}.task:hover{border-color:#45658b}.task.dragging{opacity:.4}.task.over{border-color:var(--blue);background:#1c3451}.check{appearance:none;width:21px;height:21px;flex:none;border:1.7px solid #7188a4;border-radius:7px;margin:1px 0 0;display:grid;place-items:center;cursor:pointer;background:#0d1a2b}.check:checked{background:#209d73;border-color:#209d73}.check:checked:after{content:"✓";font-size:14px;color:white;font-weight:800}
+    .task-main{flex:1;min-width:0}.task-title{font-size:14px;font-weight:620;overflow-wrap:anywhere}.task.done .task-title{text-decoration:line-through;color:#8494a9}.meta{font-size:10px;color:#8ea3bd;margin-top:5px}.actions{display:flex;gap:5px;align-items:center}.mini{border:1px solid #344b67;background:#1a2d45;color:#d1deee;border-radius:9px;padding:6px 8px;font-size:11px}.mini:disabled{opacity:.3;cursor:not-allowed}.mini.danger{color:#ff9aa4}.drag{color:#7188a3;font-size:18px;padding:0 1px;cursor:grab;touch-action:none;line-height:1.1}
+    .empty{text-align:center;padding:35px 15px;color:var(--muted);background:linear-gradient(145deg,#142238,#101b2b);border:1px dashed #3a506c;border-radius:17px;margin-bottom:15px}.empty .emoji{font-size:32px;margin-bottom:8px}.progress{height:8px;background:#293c54;border-radius:20px;overflow:hidden;margin-top:11px}.progress>div{height:100%;background:linear-gradient(90deg,#35b889,#72e1b4);width:0;transition:width .25s;border-radius:20px}
+    .foot{color:#788da7;font-size:11px;text-align:center;padding:9px}.foot .secondary{background:transparent;color:#9eb0c6;padding:8px 12px}.install{display:none}.toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#eef5ff;color:#14243a;padding:11px 17px;border-radius:13px;font-size:13px;box-shadow:0 8px 30px #0007;opacity:0;pointer-events:none;transition:.2s;z-index:5}.toast.show{opacity:1}
+    dialog{border:1px solid #38516e;border-radius:19px;background:#17283e;color:var(--text);width:min(92vw,440px);padding:21px;box-shadow:0 24px 70px #0009}dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}dialog input{width:100%;margin:13px 0;background:#0b1625;border:1px solid #304b69;color:white;padding:12px;border-radius:11px;outline:none}.dlg-actions{display:flex;justify-content:flex-end;gap:8px}
+    @media(max-width:520px){.wrap{padding-left:13px;padding-right:13px}.welcome h2{font-size:22px}.stats{gap:8px}.stat{padding:12px 11px;border-radius:15px}.stat strong{font-size:24px}.tools{align-items:stretch;flex-direction:column}.filter{width:max-content;max-width:100%}.search{width:100%}.task{gap:7px;padding:12px 9px}.actions{gap:3px;flex-wrap:wrap;justify-content:flex-end}.mini{padding:6px;font-size:10px}.addrow input{font-size:14px}.primary{padding:0 13px}.hint{max-width:145px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">✓</div><div><h1>My Backlog</h1><div class="sub">Make progress, one task at a time.</div></div></div>
+    <div class="top-actions"><button class="iconbtn install" id="installBtn">＋ Install</button><button class="iconbtn" id="exportBtn" title="Export backup">↥</button><button class="iconbtn" id="importBtn" title="Import backup">↧</button></div>
+  </header>
+  <div class="welcome"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h2>Let's get things done.</h2></div><div class="date-note">Your focus.<br>Your priorities.</div></div>
+  <section class="stats">
+    <div class="stat"><strong id="total">0</strong><span>Total tasks</span></div>
+    <div class="stat"><strong id="pending">0</strong><span>To do</span></div>
+    <div class="stat"><strong id="completed">0</strong><span>Completed</span></div>
+  </section>
+  <section class="panel">
+    <h2 class="section-title">＋ Add a task</h2>
+    <form class="addrow" id="addForm"><input id="newTask" maxlength="180" placeholder="What needs to get done?" autocomplete="off" aria-label="New task"><button class="primary">Add task</button></form>
+  </section>
+  <div class="tools">
+    <div class="filter" role="group" aria-label="Task filters">
+      <button class="active" data-filter="all">All</button><button data-filter="pending">To do</button><button data-filter="completed">Done</button>
+    </div>
+    <input class="search" id="search" placeholder="Search tasks…" aria-label="Search tasks">
+  </div>
+  <div class="list-head"><strong id="listTitle">Your priority list</strong><span class="hint">Drag to reorder · top = highest priority</span></div>
+  <main id="taskList"></main>
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:13px">Overall progress</strong><span id="percent" style="font-size:13px;color:var(--green)">0%</span></div>
+    <div class="progress"><div id="bar"></div></div>
+  </section>
+  <div class="foot">Saved on this device · Works offline after first visit<br><button class="secondary" id="clearDone" style="margin-top:10px;font-size:12px">Clear completed tasks</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="editDialog"><form method="dialog" id="editForm"><h3 style="margin:0">Edit task</h3><input id="editInput" maxlength="180" aria-label="Edit task title"><div class="dlg-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="saveEdit" value="save">Save changes</button></div></form></dialog>
+<input type="file" id="fileInput" accept="application/json,.json" hidden>
+<script>
+(() => {
+ const KEY='my-backlog-tasks-v1'; let tasks=[]; let filter='all'; let editId=null; let deferredPrompt=null;
+ const $=id=>document.getElementById(id);
+ try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(tasks))tasks=[];}catch(e){tasks=[];}
+ const save=()=>{localStorage.setItem(KEY,JSON.stringify(tasks));render()};
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)};
+ const ordered=()=>tasks.sort((a,b)=>a.order-b.order);
+ function render(){
+  ordered();const done=tasks.filter(t=>t.done).length,pending=tasks.length-done,pct=tasks.length?Math.round(done/tasks.length*100):0;
+  $('total').textContent=tasks.length;$('pending').textContent=pending;$('completed').textContent=done;$('percent').textContent=pct+'%';$('bar').style.width=pct+'%';
+  const q=$('search').value.trim().toLowerCase();
+  const shown=tasks.filter(t=>(filter==='all'||(filter==='pending'&&!t.done)||(filter==='completed'&&t.done))&&t.title.toLowerCase().includes(q));
+  $('listTitle').textContent=filter==='all'?'Your priority list':filter==='pending'?'Tasks to do':'Completed tasks';
+  const list=$('taskList');
+  if(!shown.length){list.innerHTML=`<div class="panel empty"><div class="emoji">${q?'⌕':'✦'}</div><div>${q?'No matching tasks.':tasks.length?'Nothing in this view.':'Your backlog is clear.'}</div><div style="font-size:12px;margin-top:5px">${tasks.length?'Try another filter or search.':'Add your first task above to get started.'}</div></div>`;return}
+  list.innerHTML=shown.map((t)=>`<article class="task ${t.done?'done':''}" draggable="true" data-id="${t.id}">
+    <span class="drag" aria-label="Drag to reorder">⠿</span><input class="check" type="checkbox" ${t.done?'checked':''} aria-label="Mark ${esc(t.title)} complete">
+    <div class="task-main"><div class="task-title">${esc(t.title)}</div><div class="meta">${t.done?'Completed':'Priority #'+(tasks.indexOf(t)+1)}</div></div>
+    <div class="actions"><button class="mini up" title="Move up" ${tasks.indexOf(t)===0?'disabled':''}>↑</button><button class="mini down" title="Move down" ${tasks.indexOf(t)===tasks.length-1?'disabled':''}>↓</button><button class="mini edit">Edit</button><button class="mini danger delete">Delete</button></div>
+   </article>`).join('');
+  list.querySelectorAll('.task').forEach(el=>{
+   const id=el.dataset.id,task=tasks.find(t=>t.id===id);
+   el.querySelector('.check').addEventListener('change',e=>{task.done=e.target.checked;save()});
+   el.querySelector('.edit').addEventListener('click',()=>openEdit(id));
+   el.querySelector('.delete').addEventListener('click',()=>{if(confirm('Delete this task?')){tasks=tasks.filter(t=>t.id!==id);save();toast('Task deleted')}});
+   el.querySelector('.up').addEventListener('click',()=>move(id,-1));
+   el.querySelector('.down').addEventListener('click',()=>move(id,1));
+   el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move';el.classList.add('dragging')});
+   el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+   el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('over')});
+   el.addEventListener('dragleave',()=>el.classList.remove('over'));
+   el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');const from=e.dataTransfer.getData('text/plain');reorder(from,id)});
+  });
+ }
+ function normalize(){tasks.forEach((t,i)=>t.order=i)}
+ function move(id,delta){ordered();const i=tasks.findIndex(t=>t.id===id),j=i+delta;if(j<0||j>=tasks.length)return;[tasks[i].order,tasks[j].order]=[tasks[j].order,tasks[i].order];save()}
+ function reorder(from,to){ordered();const a=tasks.findIndex(t=>t.id===from),b=tasks.findIndex(t=>t.id===to);if(a<0||b<0||a===b)return;const [item]=tasks.splice(a,1);tasks.splice(b,0,item);normalize();save()}
+ $('addForm').addEventListener('submit',e=>{e.preventDefault();const title=$('newTask').value.trim();if(!title)return;tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,done:false,order:tasks.length,created:Date.now()});$('newTask').value='';save();toast('Added to your backlog')});
+ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+ $('search').addEventListener('input',render);
+ function openEdit(id){editId=id;$('editInput').value=tasks.find(t=>t.id===id).title;$('editDialog').showModal();$('editInput').focus()}
+ $('editForm').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value==='save'){e.preventDefault();const t=tasks.find(t=>t.id===editId),v=$('editInput').value.trim();if(t&&v){t.title=v;save();toast('Task updated')}$('editDialog').close()}});
+ $('clearDone').addEventListener('click',()=>{const n=tasks.filter(t=>t.done).length;if(!n){toast('No completed tasks to clear');return}if(confirm(`Permanently remove ${n} completed task(s)?`)){tasks=tasks.filter(t=>!t.done);normalize();save();toast('Completed tasks cleared')}});
+ $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(tasks,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-backlog-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup downloaded')});
+ $('importBtn').addEventListener('click',()=>$('fileInput').click());
+ $('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||!data.every(t=>typeof t.title==='string'))throw Error();if(confirm('Replace your current backlog with this backup?')){tasks=data.map((t,i)=>({id:String(t.id||Date.now()+i),title:t.title,done:!!t.done,order:i,created:t.created||Date.now()}));save();toast('Backup restored')}}catch(err){alert('That file is not a valid My Backlog backup.')}e.target.value=''});
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block'});
+ $('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').style.display='none'});
+ if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+ render();
+})();
+</script>
+</body></html>
